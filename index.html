@@ -119,7 +119,7 @@ input[type=file] {display:none}
 
 <button id="load">Download and start AI model</button>
 
-<div id="log">
+<div ;d="log">
  <div class="m">
   Assalam o alaikum! Welcome to AuraMind.
   Ask me in English or Roman Urdu.
@@ -287,14 +287,23 @@ $("f").onsubmit=async e=>{
 
   history.push({role:"assistant",content:answer});
 
- } catch(e) {
-  output.textContent="Error: "+e.message;
+
+} catch(e) {
+  output.textContent="AI engine stopped: "+e.message;
   history.pop();
- } finally {
+
+  // Reset the broken AI engine
+  engine=null;
+
+  $("load").disabled=false;
+  $("load").textContent="Restart AI model";
+
+  setStatus("AI stopped. Tap Restart AI model.");
+} finally {
   busy=false;
-  $("send").disabled=false;
+  $("send").disabled=!engine;
   $("q").focus();
- }
+}
 };
 
 // VOICE OUTPUT
