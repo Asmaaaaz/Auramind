@@ -11,433 +11,598 @@
 
 <style>
 :root {
- --bg:#eef4f2;
- --card:#fff;
- --ink:#132a28;
- --brand:#0f5c56;
- --me:#ffd769;
- color-scheme:light;
+  --bg:#eef4f2;
+  --card:#ffffff;
+  --ink:#132a28;
+  --brand:#0f5c56;
+  --me:#ffd769;
+  color-scheme:light;
 }
+
 @media(prefers-color-scheme:dark) {
- :root {
-  --bg:#0e1c1b;
-  --card:#193130;
-  --ink:#e6f2ef;
-  --brand:#1b7d74;
-  --me:#6b5416;
-  color-scheme:dark;
- }
+  :root {
+    --bg:#0e1c1b;
+    --card:#193130;
+    --ink:#e6f2ef;
+    --brand:#1b7d74;
+    --me:#6b5416;
+    color-scheme:dark;
+  }
 }
-* {box-sizing:border-box}
-html,body {height:100%;margin:0}
+
+* {
+  box-sizing:border-box;
+}
+
+html,body {
+  height:100%;
+  margin:0;
+}
+
 body {
- display:flex;
- flex-direction:column;
- background:var(--bg);
- color:var(--ink);
- font:16px/1.55 system-ui,sans-serif;
+  display:flex;
+  flex-direction:column;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 system-ui,sans-serif;
 }
+
 header {
- background:var(--brand);
- color:white;
- padding:13px 16px;
+  background:var(--brand);
+  color:white;
+  padding:14px 16px;
 }
-h1 {font-size:1.3rem;margin:0}
-#status {font-size:.82rem}
+
+h1 {
+  font-size:1.35rem;
+  margin:0;
+}
+
+#status {
+  font-size:.82rem;
+  opacity:.9;
+}
+
 #load {
- margin:12px;
- width:calc(100% - 24px);
+  margin:12px;
+  width:calc(100% - 24px);
 }
+
 #log {
- flex:1;
- overflow:auto;
- padding:14px;
- display:flex;
- flex-direction:column;
- gap:10px;
+  flex:1;
+  min-height:160px;
+  overflow:auto;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
 }
+
 .m {
- max-width:90%;
- padding:11px 14px;
- border-radius:16px;
- background:var(--card);
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+  max-width:90%;
+  padding:11px 14px;
+  border-radius:16px;
+  background:var(--card);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  cursor:pointer;
 }
+
 .u {
- align-self:flex-end;
- background:var(--me);
+  align-self:flex-end;
+  background:var(--me);
+  color:#222;
 }
+
 .controls {
- display:flex;
- gap:8px;
- padding:8px 10px;
- flex-wrap:wrap;
+  display:flex;
+  gap:8px;
+  padding:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+  background:var(--bg);
 }
-button,.filebutton {
- font:inherit;
- padding:10px 14px;
- border:0;
- border-radius:12px;
- background:var(--brand);
- color:white;
- cursor:pointer;
+
+button {
+  font:inherit;
+  padding:11px 14px;
+  border:0;
+  border-radius:12px;
+  background:var(--brand);
+  color:white;
+  cursor:pointer;
 }
-button:disabled {opacity:.45}
+
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.controls button {
+  flex:1 1 130px;
+  min-height:46px;
+  font-size:14px;
+}
+
 form {
- display:flex;
- gap:8px;
- padding:10px;
+  display:flex;
+  gap:8px;
+  padding:10px;
+  background:var(--bg);
 }
+
 input[type=text] {
- flex:1;
- min-width:0;
- font:inherit;
- padding:12px;
- border-radius:12px;
- border:2px solid var(--brand);
- background:var(--card);
- color:var(--ink);
+  flex:1;
+  min-width:0;
+  font:inherit;
+  padding:12px;
+  border-radius:12px;
+  border:2px solid var(--brand);
+  background:var(--card);
+  color:var(--ink);
 }
-input[type=file] {display:none}
+
+input[type=file] {
+  display:none;
+}
+
+#attachment {
+  padding:4px 12px 10px;
+  font-size:.8rem;
+  overflow-wrap:anywhere;
+}
+
 .preview {
- max-width:160px;
- max-height:160px;
- border-radius:12px;
- margin-top:8px;
+  max-width:160px;
+  max-height:160px;
+  border-radius:12px;
+  margin-top:8px;
 }
-.small {font-size:.8rem;opacity:.8}
+
+footer {
+  text-align:center;
+  font-size:11px;
+  opacity:.6;
+  padding:5px;
+}
 </style>
 </head>
 
 <body>
 
 <header>
- <h1>✨ AuraMind</h1>
- <div id="status">Your personal AI assistant</div>
+  <h1>✨ AuraMind</h1>
+  <div id="status">Your personal AI assistant</div>
 </header>
 
-<button id="load">Download and start AI model</button>
+<button id="load" type="button">
+  Download and start AI model
+</button>
 
 <div id="log">
- <div class="m">
-  Assalam o alaikum! Welcome to AuraMind.
-  Ask me in English or Roman Urdu.
- </div>
+  <div class="m">
+    Assalam o alaikum! Welcome to AuraMind.
+    Ask me in English or Roman Urdu.
+  </div>
 </div>
- <div style="display:flex;gap:8px;padding:10px;flex-wrap:wrap;">
+
+<div class="controls">
   <button id="mic" type="button">🎙 Speak</button>
   <button id="photoBtn" type="button">📷 Photo</button>
   <button id="pdfBtn" type="button">📄 PDF</button>
   <button id="stopVoice" type="button">🔇 Stop voice</button>
 </div>
 
-<input id="photo" type="file" accept="image/*" hidden>
-<input id="pdf" type="file" accept="application/pdf" hidden>
-<div id="attachment" style="padding:0 10px;"></div>
-
-<div class="controls">
- <button id="mic" type="button">🎙 Speak</button>
- <button id="photoBtn" type="button">📷 Photo</button>
- <button id="pdfBtn" type="button">📄 PDF</button>
- <button id="stopVoice" type="button">🔇 Stop voice</button>
-</div>
-
 <input id="photo" type="file" accept="image/*">
 <input id="pdf" type="file" accept="application/pdf">
 
-<div id="attachment" class="small" style="padding:0 12px"></div>
+<div id="attachment"></div>
 
 <form id="f">
- <input id="q" type="text"
- placeholder="Write your question..."
- autocomplete="off">
- <button id="send" disabled>Send</button>
+  <input
+    id="q"
+    type="text"
+    placeholder="Write your question..."
+    autocomplete="off"
+  >
+  <button id="send" type="submit" disabled>Send</button>
 </form>
+
+<footer>
+  AuraMind by mysticaura
+</footer>
 
 <script type="module">
 
 const $ = id => document.getElementById(id);
 
 let engine = null;
-let selectedPhoto = null;
-let pdfText = "";
 let busy = false;
+let pdfText = "";
+let selectedPhoto = null;
+let recognition = null;
 
 const history = [{
- role:"system",
- content:
- "You are AuraMind, a helpful personal AI assistant. " +
- "Reply in the user's requested language, including English " +
- "and Roman Urdu. Keep answers concise and clear. " +
- "Use simple step-by-step explanations when requested. " +
- "Never claim to see an image unless image understanding is available."
+  role:"system",
+  content:
+    "You are AuraMind, a helpful personal AI assistant. " +
+    "Reply in the user's requested language, including English " +
+    "and Roman Urdu. Give simple, clear, step-by-step explanations. " +
+    "Keep answers concise unless the user asks for detail. " +
+    "Never pretend to see an image if image understanding is unavailable."
 }];
 
-function add(text,cls="") {
- const d=document.createElement("div");
- d.className="m "+cls;
- d.textContent=text;
- $("log").append(d);
- $("log").scrollTop=$("log").scrollHeight;
- return d;
+function setStatus(message) {
+  $("status").textContent = message;
 }
 
-function setStatus(text) {
- $("status").textContent=text;
+function addMessage(message, className="") {
+  const element = document.createElement("div");
+  element.className = "m " + className;
+  element.textContent = message;
+
+  $("log").appendChild(element);
+  $("log").scrollTop = $("log").scrollHeight;
+
+  return element;
 }
+
+// SERVICE WORKER
 
 if ("serviceWorker" in navigator) {
- navigator.serviceWorker.register("./sw.js")
- .catch(e=>console.warn("Service worker:",e));
+  navigator.serviceWorker.register("./sw.js")
+    .catch(error => console.warn("Service worker:",error));
 }
 
-// AI MODEL
+// LOAD AI MODEL
 
-$("load").onclick=async()=>{
- if(busy || engine) return;
+$("load").addEventListener("click", async () => {
 
- if(!navigator.gpu) {
-  setStatus("WebGPU unavailable. Try a compatible updated browser.");
-  return;
- }
+  if (busy || engine) return;
 
- busy=true;
- $("load").disabled=true;
- setStatus("Preparing AI model...");
-
- try {
-  if(navigator.storage?.persist) {
-   const granted=await navigator.storage.persist();
-   console.log("Persistent storage granted:",granted);
+  if (!navigator.gpu) {
+    setStatus("WebGPU is unavailable. Try an updated compatible Chrome browser.");
+    return;
   }
 
-  const estimate=await navigator.storage?.estimate?.();
-  if(estimate?.quota && estimate.quota-estimate.usage<1500000000) {
-   setStatus("Warning: device storage may be insufficient.");
-  }
+  busy = true;
+  $("load").disabled = true;
+  setStatus("Preparing AI model...");
 
-  await navigator.serviceWorker?.ready;
+  try {
 
-  const {CreateMLCEngine} =
-   await import("https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm");
-
-  engine=await CreateMLCEngine(
-   "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
-   {
-    initProgressCallback:p=>{
-     setStatus(p.text || "Loading AI model...");
+    if (navigator.storage?.persist) {
+      await navigator.storage.persist();
     }
-   }
-  );
 
-  setStatus("Ready. AI is running locally.");
-  $("load").textContent="AI Ready";
-  $("load").disabled=true;
-  $("send").disabled=false;
+    const {CreateMLCEngine} =
+      await import(
+        "https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm"
+      );
 
- } catch(e) {
-  engine=null;
-  setStatus("Could not load: "+e.message);
-  $("load").disabled=false;
- } finally {
-  busy=false;
- }
-};
+    engine = await CreateMLCEngine(
+      "Qwen2.5-0.5B-Instruct-q4f32_1-MLC",
+      {
+        initProgressCallback: progress => {
+          setStatus(progress.text || "Loading AI model...");
+        }
+      }
+    );
+
+    setStatus("Ready! AI is running locally.");
+    $("load").textContent = "AI Ready";
+    $("load").disabled = true;
+    $("send").disabled = false;
+
+  } catch (error) {
+
+    engine = null;
+    $("load").disabled = false;
+    $("load").textContent = "Try loading AI again";
+
+    setStatus("Model error: " + error.message);
+
+  } finally {
+    busy = false;
+  }
+});
 
 // CHAT
 
-$("f").onsubmit=async e=>{
- e.preventDefault();
+$("f").addEventListener("submit", async event => {
 
- const question=$("q").value.trim();
- if(!question || !engine || busy) return;
+  event.preventDefault();
 
- $("q").value="";
- busy=true;
- $("send").disabled=true;
+  const question = $("q").value.trim();
 
- add(question,"u");
+  if (!question || !engine || busy) return;
 
- let prompt=question;
+  $("q").value = "";
 
- if(pdfText) {
-  prompt += "\n\nDocument content:\n" +
-   pdfText.slice(0,12000);
- }
+  busy = true;
+  $("send").disabled = true;
 
- if(selectedPhoto) {
-  add("Photo selected. Image understanding needs the vision model.");
- }
+  addMessage(question,"u");
 
- history.push({role:"user",content:prompt});
+  let prompt = question;
 
- const output=add("Thinking...");
-
- try {
-  const messages=[
-   history[0],
-   ...history.slice(1).slice(-5)
-  ];
-
-  const stream=await engine.chat.completions.create({
-   messages,
-   stream:true,
-   max_tokens:200,
-   temperature:0.7
-  });
-
-  let answer="";
-
-  for await(const part of stream) {
-   answer+=part.choices[0]?.delta?.content || "";
-   output.textContent=answer || "Thinking...";
-   $("log").scrollTop=$("log").scrollHeight;
+  if (pdfText) {
+    prompt +=
+      "\n\nDocument content:\n" +
+      pdfText.slice(0,10000);
   }
 
-  history.push({role:"assistant",content:answer});
+  if (selectedPhoto) {
+    prompt +=
+      "\n\nThe user has selected a photo named " +
+      selectedPhoto.name +
+      ". You cannot view this photo because the current model is text-only.";
+  }
 
+  history.push({
+    role:"user",
+    content:prompt
+  });
 
-} catch(e) {
-  output.textContent="AI engine stopped: "+e.message;
-  history.pop();
+  const output = addMessage("Thinking...");
 
-  // Reset the broken AI engine
-  engine=null;
+  try {
 
-  $("load").disabled=false;
-  $("load").textContent="Restart AI model";
+    const messages = [
+      history[0],
+      ...history.slice(1).slice(-6)
+    ];
 
-  setStatus("AI stopped. Tap Restart AI model.");
-} finally {
-  busy=false;
-  $("send").disabled=!engine;
-  $("q").focus();
-}
-};
+    const stream = await engine.chat.completions.create({
+      messages,
+      stream:true,
+      max_tokens:200,
+      temperature:0.7
+    });
+
+    let answer = "";
+
+    for await (const part of stream) {
+
+      answer += part.choices[0]?.delta?.content || "";
+
+      output.textContent = answer || "Thinking...";
+
+      $("log").scrollTop = $("log").scrollHeight;
+    }
+
+    history.push({
+      role:"assistant",
+      content:answer
+    });
+
+    if (!answer) {
+      output.textContent = "I couldn't generate an answer. Please try again.";
+    }
+
+  } catch (error) {
+
+    output.textContent = "AI error: " + error.message;
+
+    history.pop();
+
+    engine = null;
+
+    $("load").disabled = false;
+    $("load").textContent = "Restart AI model";
+
+    setStatus("AI stopped. Tap Restart AI model.");
+
+  } finally {
+
+    busy = false;
+    $("send").disabled = !engine;
+    $("q").focus();
+  }
+});
 
 // VOICE OUTPUT
 
-function speak(text) {
- if(!("speechSynthesis" in window)) {
-  setStatus("Speech playback is not supported.");
-  return;
- }
+function speak(message) {
 
- speechSynthesis.cancel();
+  if (!("speechSynthesis" in window)) {
+    setStatus("Speech playback is not supported.");
+    return;
+  }
 
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang="en-US";
- utterance.rate=0.9;
+  speechSynthesis.cancel();
 
- speechSynthesis.speak(utterance);
+  const utterance = new SpeechSynthesisUtterance(message);
+
+  utterance.lang = "en-US";
+  utterance.rate = 0.9;
+
+  speechSynthesis.speak(utterance);
 }
 
-$("log").addEventListener("click",e=>{
- const message=e.target.closest(".m");
- if(!message || message.classList.contains("u")) return;
- speak(message.textContent);
+$("log").addEventListener("click", event => {
+
+  const message = event.target.closest(".m");
+
+  if (!message || message.classList.contains("u")) return;
+
+  speak(message.textContent);
 });
 
-$("stopVoice").onclick=()=>{
- speechSynthesis.cancel();
-};
+$("stopVoice").addEventListener("click", () => {
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  if (recognition) {
+    recognition.stop();
+  }
+
+  setStatus("Voice stopped.");
+});
 
 // VOICE INPUT
 
 const SpeechRecognition =
- window.SpeechRecognition ||
- window.webkitSpeechRecognition;
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
 
-$("mic").onclick=()=>{
- if(!SpeechRecognition) {
-  setStatus("Speech recognition unavailable in this browser.");
-  return;
- }
+$("mic").addEventListener("click", () => {
 
- const recognition=new SpeechRecognition();
- recognition.lang="en-US";
- recognition.interimResults=false;
- recognition.maxAlternatives=1;
+  if (!SpeechRecognition) {
+    setStatus("Speech recognition is unavailable in this browser.");
+    return;
+  }
 
- recognition.onstart=()=>setStatus("Listening...");
- recognition.onresult=e=>{
-  $("q").value=e.results[0][0].transcript;
-  setStatus("Speech converted to text.");
- };
- recognition.onerror=e=>{
-  setStatus("Voice error: "+e.error);
- };
- recognition.onend=()=>{
-  if(engine) setStatus("Ready. AI is running locally.");
- };
+  try {
 
- recognition.start();
-};
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => {
+      setStatus("Listening... Speak now.");
+    };
+
+    recognition.onresult = event => {
+
+      $("q").value =
+        event.results[0][0].transcript;
+
+      setStatus("Speech converted to text.");
+    };
+
+    recognition.onerror = event => {
+      setStatus("Voice error: " + event.error);
+    };
+
+    recognition.onend = () => {
+      recognition = null;
+    };
+
+    recognition.start();
+
+  } catch (error) {
+    setStatus("Microphone error: " + error.message);
+  }
+});
 
 // PHOTO SELECTION
 
-$("photoBtn").onclick=()=>$("photo").click();
+$("photoBtn").addEventListener("click", () => {
+  $("photo").click();
+});
 
-$("photo").onchange=e=>{
- selectedPhoto=e.target.files[0] || null;
- $("attachment").textContent=selectedPhoto
-  ? "Selected photo: "+selectedPhoto.name+
-    ". Vision model still needs to be added."
-  : "";
-};
+$("photo").addEventListener("change", event => {
+
+  selectedPhoto = event.target.files[0] || null;
+
+  const attachment = $("attachment");
+
+  attachment.replaceChildren();
+
+  if (!selectedPhoto) return;
+
+  const label = document.createElement("div");
+
+  label.textContent =
+    "Selected photo: " + selectedPhoto.name +
+    ". The current AI model cannot understand images yet.";
+
+  attachment.appendChild(label);
+
+  if (selectedPhoto.type.startsWith("image/")) {
+
+    const image = document.createElement("img");
+
+    image.className = "preview";
+    image.alt = "Selected photo preview";
+
+    image.src = URL.createObjectURL(selectedPhoto);
+
+    attachment.appendChild(image);
+  }
+});
 
 // PDF READING
 
-$("pdfBtn").onclick=()=>$("pdf").click();
+$("pdfBtn").addEventListener("click", () => {
+  $("pdf").click();
+});
 
-$("pdf").onchange=async e=>{
- const file=e.target.files[0];
- if(!file) return;
+$("pdf").addEventListener("change", async event => {
 
- if(file.type!=="application/pdf") {
-  setStatus("Please select a PDF file.");
-  return;
- }
+  const file = event.target.files[0];
 
- if(file.size>20*1024*1024) {
-  setStatus("PDF is too large. Maximum size: 20 MB.");
-  return;
- }
+  if (!file) return;
 
- setStatus("Reading PDF...");
-
- try {
-  const pdfjs=await import(
-   "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs"
-  );
-
-  pdfjs.GlobalWorkerOptions.workerSrc=
-   "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs";
-
-  const data=await file.arrayBuffer();
-  const document=await pdfjs.getDocument({data}).promise;
-
-  let extracted="";
-
-  for(let pageNo=1;pageNo<=document.numPages;pageNo++) {
-   const page=await document.getPage(pageNo);
-   const content=await page.getTextContent();
-   extracted+=content.items.map(x=>x.str).join(" ")+"\n";
+  if (file.type !== "application/pdf") {
+    setStatus("Please select a PDF file.");
+    return;
   }
 
-  pdfText=extracted;
-  $("attachment").textContent=
-   "PDF loaded: "+file.name+
-   " ("+document.numPages+" pages). Ask a question about it.";
+  if (file.size > 20 * 1024 * 1024) {
+    setStatus("PDF is too large. Maximum size is 20 MB.");
+    return;
+  }
 
-  setStatus("PDF text extracted successfully.");
+  setStatus("Reading your PDF...");
 
- } catch(err) {
-  setStatus("PDF error: "+err.message);
- }
-};
+  try {
+
+    const pdfjs = await import(
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs"
+    );
+
+    pdfjs.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs";
+
+    const data = await file.arrayBuffer();
+
+    const pdfDocument =
+      await pdfjs.getDocument({data}).promise;
+
+    let extractedText = "";
+
+    for (
+      let pageNumber = 1;
+      pageNumber <= pdfDocument.numPages;
+      pageNumber++
+    ) {
+
+      const page = await pdfDocument.getPage(pageNumber);
+
+      const content = await page.getTextContent();
+
+      extractedText +=
+        content.items.map(item => item.str).join(" ") + "\n";
+    }
+
+    pdfText = extractedText;
+
+    $("attachment").textContent =
+      "📄 PDF loaded: " + file.name +
+      " (" + pdfDocument.numPages +
+      " pages). Now ask a question about it.";
+
+    setStatus(
+      extractedText.trim()
+        ? "PDF text extracted successfully."
+        : "No selectable text found. This may be a scanned PDF."
+    );
+
+  } catch (error) {
+
+    setStatus("PDF error: " + error.message);
+
+  }
+});
 
 </script>
+
 </body>
 </html>
