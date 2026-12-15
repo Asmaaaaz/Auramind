@@ -125,6 +125,16 @@ input[type=file] {display:none}
   Ask me in English or Roman Urdu.
  </div>
 </div>
+ <div style="display:flex;gap:8px;padding:10px;flex-wrap:wrap;">
+  <button id="mic" type="button">🎙 Speak</button>
+  <button id="photoBtn" type="button">📷 Photo</button>
+  <button id="pdfBtn" type="button">📄 PDF</button>
+  <button id="stopVoice" type="button">🔇 Stop voice</button>
+</div>
+
+<input id="photo" type="file" accept="image/*" hidden>
+<input id="pdf" type="file" accept="application/pdf" hidden>
+<div id="attachment" style="padding:0 10px;"></div>
 
 <div class="controls">
  <button id="mic" type="button">🎙 Speak</button>
